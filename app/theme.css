@@ -1,0 +1,172 @@
+:root {
+  --color-surface-soft: #f5eee7;
+  --color-surface-hover: #f8f2ed;
+  --color-positive: #358257;
+  --color-danger: #be5144;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: #171411;
+  --foreground: #f3ece5;
+  --card: #211c18;
+  --card-foreground: #f3ece5;
+  --primary: #ff9a4d;
+  --primary-foreground: #29170b;
+  --muted: #2b2520;
+  --muted-foreground: #b7aaa0;
+  --border: #3c332c;
+  --ring: #ff9a4d;
+  --sidebar-bg: #21150e;
+  --color-surface-soft: #2b2119;
+  --color-surface-hover: #33261c;
+  --color-positive: #87d6a1;
+  --color-danger: #ff9c91;
+  --chart-1: #ff9847;
+  --chart-2: #ffbd7d;
+  --chart-3: #7aa8c2;
+  --chart-4: #b39ada;
+  --chart-5: #ddc179;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.brand-period { color: #ffab66; }
+.brand-mark { border-color: #ffab66; }
+.brand-mark span { background: #ffb678; }
+.workspace-icon { color: #fff1e5; background: #a94705; }
+.workspace-text small, .sidebar-version { color: #d2a889; }
+.nav-label { color: #c99a78; }
+.nav-link { color: #e3cfc0; }
+.nav-link.active::before { background: #ff9a4d; }
+.plan-icon { color: #ffe0c4; background: #ffffff1c; }
+.plan-card p { color: #d0b29b; }
+.plan-card button { color: #ffc18e; }
+
+.topbar {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--card) 94%, transparent);
+}
+.breadcrumb strong, .profile-copy strong, .welcome-row h1,
+.section-heading h2, .panel-heading h2, .stat-value, .chart-total,
+.cash-total, .transaction-name strong, .donut strong, .category-row strong,
+.quick-stats strong, .modal-head h2 {
+  color: var(--foreground);
+}
+.breadcrumb, .profile-button, .stat-heading, .chart-legend,
+.category-row, .transaction-form label, .settings-tab {
+  color: var(--muted-foreground);
+}
+.icon-button { color: var(--muted-foreground); }
+.icon-button:hover { color: var(--primary); background: var(--color-surface-hover); }
+.profile-avatar { color: var(--primary); border-color: var(--border); background: var(--color-surface-soft); }
+.top-divider { background: var(--border); }
+
+.button-outline, .basis-toggle, .period-control, .custom-dates input,
+.table-search, .quick-stats, .panel, .stat-card, .settings-tabs {
+  border-color: var(--border);
+  background-color: var(--card);
+  color: var(--foreground);
+}
+.button-outline:hover, .settings-tab:hover { background-color: var(--color-surface-hover); }
+.button-primary {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.button-primary:hover { background: color-mix(in srgb, var(--primary) 88%, #000); }
+.basis-toggle button.selected, .settings-tab.active {
+  color: var(--primary);
+  background: var(--color-surface-soft);
+}
+.period-control select, .custom-dates input, .table-search input {
+  color: var(--foreground);
+  background: transparent;
+}
+.stat-icon { color: var(--primary); background: var(--color-surface-soft); }
+.change { color: var(--color-positive); }
+.revenue-dot, .chart-revenue-line, .chart-point { stroke: var(--chart-1); }
+.revenue-dot, .bar-income { background: var(--chart-1); }
+.chart-expense-line, .expense-dot, .bar-expense { stroke: var(--chart-2); background: var(--chart-2); }
+.chart-gridline { stroke: var(--border); }
+.chart-point { fill: var(--card); }
+.cash-bars { border-color: var(--border); }
+.category-row strong, .amount.positive { color: var(--color-positive); }
+.quick-link, .table-footer { color: var(--primary); }
+.table-footer { background: var(--card); }
+.table-footer:hover { background: var(--color-surface-hover); }
+.transaction-mark.income { color: var(--color-positive); background: color-mix(in srgb, var(--color-positive) 12%, var(--card)); }
+.settings-tab.active { font-weight: 650; }
+.transaction-dialog { color: var(--foreground); }
+.transaction-dialog .transaction-modal { background: var(--card); }
+.transaction-form input, .transaction-form select, .transaction-form textarea {
+  border-color: var(--border);
+  color: var(--foreground);
+  background: var(--background);
+}
+.transaction-form input:focus, .transaction-form select:focus, .transaction-form textarea:focus {
+  border-color: var(--ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ring) 20%, transparent);
+}
+.dark .bg-orange-50 { background-color: #3a271b; }
+.dark .text-orange-800 { color: #ffb778; }
+.dark .text-orange-950 { color: #ffe0c4; }
+.dark .border-orange-200 { border-color: #704729; }
+.dark .bg-rose-50 { background-color: #39201e; }
+.dark .text-rose-900, .dark .text-rose-800 { color: #ffc0b7; }
+.dark .border-rose-200 { border-color: #703b35; }
+.dark .text-emerald-700 { color: #87d6a1; }
+.dark .status-received, .dark .status-paid { color: #a4e7b6; background: #21382a; }
+.dark .status-pending { color: #f0cd8b; background: #3a3020; }
+.dark .status-overdue { color: #ffb09d; background: #3b2521; }
+.dark .status-cancelled { color: #c3b9b1; background: #302b27; }
+
+.dark .topbar,
+.dark .panel,
+.dark .stat-card,
+.dark .quick-stats,
+.dark .settings-tabs,
+.dark .basis-toggle,
+.dark .period-control,
+.dark .transaction-dialog .transaction-modal,
+.dark .donut > div,
+.dark .table-footer {
+  background-color: var(--card);
+}
+.dark .transaction-dialog { border-color: var(--border); }
+.dark .table-search input::placeholder,
+.dark .transaction-form input::placeholder { color: var(--muted-foreground); }
+.dark th {
+  border-color: var(--border);
+  color: var(--muted-foreground);
+  background: #29231e;
+}
+.dark td { border-color: var(--border); color: #c9bdb3; }
+.dark .transaction-name strong, .dark .amount, .dark .chart-total,
+.dark .cash-total, .dark .donut strong, .dark .category-row strong,
+.dark .quick-stats strong, .dark .modal-head h2 { color: var(--foreground); }
+.dark .chart-y-labels, .dark .chart-x-labels, .dark .cash-bar-group span,
+.dark .chart-total small, .dark .donut span, .dark .quick-stats small,
+.dark .transaction-name small, .dark .dashboard-footer { color: var(--muted-foreground); }
+.dark .transaction-mark.income { color: #9ce0b1; background: #24352a; }
+.dark .transaction-mark.expense { color: #ffc19c; background: #39271e; }
+.dark .donut > div { background: var(--card); }
+.dark .cash-bars { background: repeating-linear-gradient(to bottom, transparent 0 25px, #332c26 26px 27px); }
+.dark .table-scroll tr:hover { background: #29231e; }
+.dark .toast-message {
+  border-color: var(--border);
+  color: var(--foreground);
+  background: var(--card);
+}
+.dark .transaction-form label { color: #d0c3b9; }
+.dark .settings-tab:hover { color: var(--foreground); }
+.dark .settings-tab.active { color: var(--primary); }
+.dark .eyebrow, .dark .welcome-copy, .dark .section-heading p,
+.dark .panel-heading p, .dark .stat-foot, .dark .chart-legend,
+.dark .dashboard-footer { color: var(--muted-foreground); }
+.dark .cash-positive { color: var(--color-positive); }
+.dark .quick-icon { background: var(--color-surface-soft); color: var(--primary); }
+.dark .quick-icon.receivable { color: var(--color-positive); }

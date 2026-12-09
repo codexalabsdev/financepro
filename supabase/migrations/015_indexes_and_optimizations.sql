@@ -1,0 +1,18 @@
+create index financial_transactions_org_date_idx on public.financial_transactions (organization_id, transaction_date desc) where deleted_at is null;
+create index financial_transactions_org_competence_idx on public.financial_transactions (organization_id, competence_date desc) where deleted_at is null;
+create index financial_transactions_org_due_idx on public.financial_transactions (organization_id, due_date) where status in ('pending','partially_settled','overdue') and deleted_at is null;
+create index financial_transactions_org_category_idx on public.financial_transactions (organization_id, category_id, transaction_date desc);
+create index financial_transactions_org_status_idx on public.financial_transactions (organization_id, status, transaction_date desc);
+create index transaction_settlements_org_date_idx on public.transaction_settlements (organization_id, settled_at desc);
+create index transaction_settlements_transaction_idx on public.transaction_settlements (organization_id, transaction_id, settled_at);
+create index products_services_org_name_idx on public.products_services (organization_id, lower(name));
+create index product_price_history_lookup_idx on public.product_price_history (organization_id, product_service_id, price_kind, valid_from desc);
+create index commercial_items_product_idx on public.commercial_document_items (organization_id, product_service_id) where product_service_id is not null;
+create index inventory_product_date_idx on public.inventory_movements (organization_id, product_service_id, occurred_at desc);
+create index investments_org_active_idx on public.investments (organization_id, is_active, opened_at desc);
+create index recurring_due_idx on public.recurring_transactions (organization_id, next_occurrence_on) where is_active;
+create index organization_members_user_idx on public.organization_members (user_id, organization_id);
+create index financial_accounts_active_idx on public.financial_accounts (organization_id, name) where is_active;
+create index financial_categories_active_idx on public.financial_categories (organization_id, direction, name) where is_active;
+create index payment_methods_active_idx on public.payment_methods (organization_id, name) where is_active;
+create index recurring_occurrence_transaction_idx on public.recurring_transaction_occurrences (organization_id, transaction_id);
